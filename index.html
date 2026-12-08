@@ -1,1 +1,23 @@
-<a href="https://d3il0a2npobs7c.cloudfront.net/" target="_blank" rel="noopener noreferrer">Open Link</a>
+<button onclick="openCloaked('https://d3il0a2npobs7c.cloudfront.net/')">Open in about:blank</button>
+
+<script>
+function openCloaked(url) {
+  // 1. Open a new about:blank window
+  const win = window.open();
+  
+  // 2. Remove default page margins
+  win.document.body.style.margin = '0';
+  win.document.body.style.height = '100vh';
+  
+  // 3. Create a full-screen iframe pointing to your target URL
+  const iframe = win.document.createElement('iframe');
+  iframe.style.border = 'none';
+  iframe.style.width = '100%';
+  iframe.style.height = '100%';
+  iframe.style.margin = '0';
+  iframe.src = url;
+  
+  // 4. Add the iframe to the blank page
+  win.document.body.appendChild(iframe);
+}
+</script>
